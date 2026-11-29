@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, createHashRouter } from "react-router-dom";
 
 import App from "./App";
 import Home from "./pages/Home";
@@ -14,7 +14,11 @@ import ManageGroups from "./pages/manageGroups/manageGroups";
 
 import { Courses, Shop } from "./pages/CoursesShop";
 
-const router = createBrowserRouter([
+const createRouter = import.meta.env.BASE_URL === "/SquadUp/"
+  ? createHashRouter
+  : createBrowserRouter;
+
+const router = createRouter([
   {
     path: "/",
     element: <App />,
