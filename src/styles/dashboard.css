@@ -1,0 +1,810 @@
+/* =========================================
+   DASHBOARD BASE
+========================================= */
+
+.squad-dashboard {
+  min-height: calc(100vh - 72px);
+
+  display: flow-root;
+
+  padding: 24px 0 40px;
+
+  background: #100d1e;
+  color: #f5f3ff;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.squad-dashboard,
+.squad-dashboard * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HOBBIES
+========================================= */
+
+.squad-dashboard .hobbies,
+.squad-dashboard .hobbiesContainer,
+.squad-dashboard .hobbiesGrid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+
+  gap: 12px;
+
+  width: 92%;
+  margin: 0 auto 28px;
+}
+
+.squad-dashboard .hobbiesContainer .hobbiesGrid {
+  width: 100%;
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.squad-dashboard .hobby,
+.squad-dashboard .hobbyCard,
+.squad-dashboard .hobbyButton,
+.squad-dashboard .hobbies button,
+.squad-dashboard .hobbiesGrid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 100px;
+  padding: 15px 8px;
+
+  background: #211a34;
+  color: #d8cfee;
+
+  border: 1px solid #382d4c;
+  border-radius: 14px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.squad-dashboard .hobby:hover,
+.squad-dashboard .hobbyCard:hover,
+.squad-dashboard .hobbyButton:hover,
+.squad-dashboard .hobbies button:hover,
+.squad-dashboard .hobbiesGrid button:hover {
+  background: #302344;
+  border-color: #8b5cf6;
+
+  transform: translateY(-3px);
+}
+
+.squad-dashboard .hobby.selected,
+.squad-dashboard .hobbyCard.selected,
+.squad-dashboard .hobbyButton.selected,
+.squad-dashboard .hobby.active,
+.squad-dashboard .hobbyCard.active,
+.squad-dashboard .hobbyButton.active,
+.squad-dashboard .hobbies button.selected,
+.squad-dashboard .hobbiesGrid button.selected {
+  background: linear-gradient(
+    135deg,
+    #493370,
+    #38265d
+  );
+
+  color: #ffffff;
+
+  border-color: #a78bfa;
+
+  box-shadow: 0 5px 20px #8b5cf630;
+}
+
+.squad-dashboard .hobby svg,
+.squad-dashboard .hobbyCard svg,
+.squad-dashboard .hobbyButton svg,
+.squad-dashboard .hobbies svg,
+.squad-dashboard .hobbiesGrid svg {
+  color: #a78bfa;
+}
+
+/* =========================================
+   ACTIVITIES CONTAINER
+========================================= */
+
+.squad-dashboard .activitiesContainer,
+.squad-dashboard .nearbyActivities {
+  width: 92%;
+  margin: 24px auto;
+}
+
+.squad-dashboard .activitiesContainer .nearbyActivities {
+  width: 100%;
+}
+
+/* =========================================
+   NEARBY ACTIVITIES BANNER
+========================================= */
+
+.squad-dashboard .nearbyHeader {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 175px;
+
+  margin-bottom: 24px;
+  padding: 32px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #493370,
+    #211a34
+  );
+
+  background-size: cover;
+  background-position: center;
+
+  border: 1px solid #49375f;
+  border-radius: 18px;
+}
+
+.squad-dashboard .nearbyHeader::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    90deg,
+    #100d1ed9,
+    #100d1e20
+  );
+}
+
+.squad-dashboard .nearbyHeader h2 {
+  position: relative;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+
+  text-shadow: 0 3px 15px #00000070;
+}
+
+/* =========================================
+   HOBBY THEMES
+========================================= */
+
+.squad-dashboard .nearbyHeader.theme-football {
+  background-image: url("https://i.postimg.cc/pLWXdWVv/Sunset-Stadium-Football-on-Grass.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-baseball {
+  background-image: url("https://i.postimg.cc/MZsmKTmZ/Sunset-Baseball-Gear-at-Home-Plate.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-reading {
+  background-image: url("https://i.postimg.cc/LXZkCdWF/Sunlit-Bookshop-with-Stacked-Books.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-tennis {
+  background-image: url("https://i.postimg.cc/28KCFPns/Golden-Hour-Tennis-Court-Still-Life.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-music {
+  background-image: url("https://i.postimg.cc/cCtPyJrV/Cosy-Acoustic-Music-Studio.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-art {
+  background-image: url("https://i.postimg.cc/XJYpgRpB/art-banner-fixed.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-hiking {
+  background-image: url("https://i.postimg.cc/13Wqzrt0/Sunset-Mountain-Trail.png");
+}
+
+.squad-dashboard .nearbyHeader.theme-gaming {
+  background-image: url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=1200&q=85");
+}
+
+.squad-dashboard .nearbyHeader.theme-photography {
+  background-image: url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&q=85");
+}
+
+.squad-dashboard .nearbyHeader.theme-chess {
+  background-image: url("https://i.postimg.cc/jdm96gHt/Mid-Game-in-a-Warm-Chess-Library.png");
+}
+
+/* =========================================
+   ACTIVITIES GRID
+========================================= */
+
+.squad-dashboard .activitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+/* =========================================
+   ACTIVITY CARD
+========================================= */
+
+.squad-dashboard .activityCard {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: flex-end;
+
+  min-height: 320px;
+
+  overflow: hidden;
+
+  background: #211a34;
+
+  border: 1px solid #49375f;
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.squad-dashboard .activityCard:hover {
+  transform: translateY(-5px);
+
+  border-color: #a78bfa;
+
+  box-shadow: 0 12px 30px #00000050;
+}
+
+/* =========================================
+   ACTIVITY IMAGE
+========================================= */
+
+.squad-dashboard .activityImage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+.squad-dashboard .activityCard:hover .activityImage {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   ACTIVITY INFORMATION
+========================================= */
+
+.squad-dashboard .activityInfo {
+  position: relative;
+
+  width: 100%;
+
+  padding: 65px 22px 22px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(16, 13, 30, 0.85) 35%,
+    #100d1e 100%
+  );
+}
+
+.squad-dashboard .activityInfo h3 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+
+  font-size: 27px;
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+
+  text-shadow: 0 2px 10px #00000090;
+}
+
+.squad-dashboard .activityInfo p {
+  margin: 8px 0;
+
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  text-shadow: 0 2px 8px #00000080;
+}
+
+.squad-dashboard .activityInfo .activityHobby {
+  margin-bottom: 10px;
+
+  color: #ddd6fe;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.squad-dashboard .activityInfo .activityParticipants {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.squad-dashboard .activityParticipants svg {
+  flex-shrink: 0;
+  color: #c4b5fd;
+}
+
+/* =========================================
+   REMOVE ACTIVITY BUTTON
+========================================= */
+
+.squad-dashboard .removeActivity {
+  position: relative;
+  z-index: 5;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 18px;
+  padding: 11px 18px;
+
+  background: #dc2626;
+  color: #ffffff;
+
+  border: 1px solid #f87171;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 15px #dc262640;
+
+  transition: 0.2s ease;
+}
+
+.squad-dashboard .removeActivity:hover:not(:disabled) {
+  background: #ef4444;
+  border-color: #fca5a5;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 20px #ef444450;
+}
+
+.squad-dashboard .removeActivity:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.squad-dashboard .removeActivity:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================================
+   REMOVE ACTIVITY ERROR
+========================================= */
+
+.squad-dashboard .activityInfo .activityRemoveError {
+  margin-top: 12px;
+  padding: 10px;
+
+  background: #450a0ae6;
+  color: #fecaca;
+
+  border: 1px solid #ef444480;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ADD ACTIVITY CARD
+========================================= */
+
+.squad-dashboard .addActivityCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  min-height: 320px;
+
+  padding: 25px;
+
+  background: linear-gradient(
+    145deg,
+    #211a34,
+    #191427
+  );
+
+  color: #c4b5fd;
+
+  border: 2px dashed #594570;
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.squad-dashboard .addActivityCard:hover {
+  background: #302344;
+
+  border-color: #a78bfa;
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 8px 30px #8b5cf620;
+}
+
+.squad-dashboard .addActivityCard > span,
+.squad-dashboard .addActivityCard .plusIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #6d28d9
+  );
+
+  color: #ffffff;
+
+  border: 1px solid #a78bfa;
+  border-radius: 20px;
+
+  font-size: 42px;
+  font-weight: 400;
+
+  box-shadow: 0 8px 25px #8b5cf630;
+
+  transition: 0.25s ease;
+}
+
+.squad-dashboard .addActivityCard:hover > span {
+  transform: scale(1.08);
+}
+
+.squad-dashboard .addActivityCard h3 {
+  margin: 0;
+
+  color: #ede9fe;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ADD ACTIVITY MODAL OVERLAY
+========================================= */
+
+.squad-dashboard .addActivityOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(5, 3, 12, 0.78);
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   ADD ACTIVITY MODAL
+========================================= */
+
+.squad-dashboard .addActivityModal {
+  position: relative;
+
+  width: 460px;
+  max-width: 100%;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  padding: 30px;
+
+  background: #211a34;
+  color: #ffffff;
+
+  border: 1px solid #594570;
+  border-radius: 22px;
+
+  box-shadow:
+    0 25px 80px #00000090,
+    0 0 40px #8b5cf615;
+
+  animation: addActivityAppear 0.25s ease;
+}
+
+/* =========================================
+   ADD ACTIVITY FORM
+========================================= */
+
+.squad-dashboard .addActivityForm {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  box-shadow: none;
+}
+
+.squad-dashboard .addActivityForm h3 {
+  margin: 0 0 15px;
+
+  color: #ffffff;
+
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* =========================================
+   FORM LABELS
+========================================= */
+
+.squad-dashboard .addActivityForm label {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #ede9fe;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.squad-dashboard .addActivityForm label svg {
+  color: #a78bfa;
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.squad-dashboard .addActivityForm input {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  background: #171324;
+  color: #ffffff;
+
+  border: 1px solid #594570;
+  border-radius: 10px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  transition: 0.2s ease;
+}
+
+.squad-dashboard .addActivityForm input::placeholder {
+  color: #9b8db4;
+}
+
+.squad-dashboard .addActivityForm input:focus {
+  border-color: #a78bfa;
+
+  box-shadow: 0 0 0 3px #8b5cf620;
+}
+
+/* =========================================
+   CREATE ACTIVITY BUTTON
+========================================= */
+
+.squad-dashboard .addActivityForm button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+
+  padding: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #6d28d9
+  );
+
+  color: #ffffff;
+
+  border: 1px solid #a78bfa70;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.squad-dashboard .addActivityForm button[type="submit"] {
+  margin-top: 12px;
+
+  box-shadow: 0 5px 20px #7c3aed30;
+}
+
+.squad-dashboard .addActivityForm button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #a78bfa,
+    #7c3aed
+  );
+
+  transform: translateY(-2px);
+}
+
+.squad-dashboard .addActivityForm button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   CANCEL BUTTON
+========================================= */
+
+.squad-dashboard .addActivityForm button[type="button"] {
+  background: #382d4c;
+  color: #ddd6fe;
+
+  border-color: #594570;
+
+  box-shadow: none;
+}
+
+.squad-dashboard .addActivityForm button[type="button"]:hover {
+  background: #49375f;
+
+  border-color: #a78bfa;
+}
+
+/* =========================================
+   ADD ACTIVITY ERROR / LOADING
+========================================= */
+
+.squad-dashboard .addActivityError {
+  margin: 16px 0 0;
+  padding: 12px;
+
+  background: #450a0a60;
+  color: #fca5a5;
+
+  border: 1px solid #ef444460;
+  border-radius: 9px;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.squad-dashboard .addActivityLoading {
+  margin: 15px 0 0;
+
+  color: #c4b5fd;
+
+  font-size: 14px;
+  text-align: center;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.squad-dashboard .activitySpinner {
+  animation: activitySpin 0.8s linear infinite;
+}
+
+@keyframes activitySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes addActivityAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.squad-dashboard ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.squad-dashboard ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.squad-dashboard ::-webkit-scrollbar-thumb {
+  background: #594570;
+
+  border-radius: 10px;
+}
+
+/* =========================================
+   KEYBOARD FOCUS
+========================================= */
+
+.squad-dashboard button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}

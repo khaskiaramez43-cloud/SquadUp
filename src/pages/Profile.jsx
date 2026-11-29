@@ -26,12 +26,12 @@ function Profile() {
   useEffect(() => {
     async function getProfile() {
       try {
-        const { data: authData, error: authError } =
-          await supabase.auth.getUser();
+        const { data: sessionData, error: authError } =
+          await supabase.auth.getSession();
 
         if (authError) throw authError;
 
-        const user = authData.user;
+        const user = sessionData.session?.user;
 
         if (!user) throw new Error("profile.userNotFound");
 
@@ -172,7 +172,14 @@ function Profile() {
     }
   }
 
-  if (loading) return <p>{t("common.loading")}</p>;
+  if (loading) {
+    return (
+      <div className="profile-loading">
+        <div className="profile-spinner"></div>
+        <p>{t("common.loading")}</p>
+      </div>
+    );
+  }
 
   if (!profile) {
     return <p>{error ? t(error) : t("profile.notFound")}</p>;
@@ -180,7 +187,9 @@ function Profile() {
 
   return (
     <div className="profile-page">
-      <div className="profile-language"><LanguageSwitcher /></div>
+      <div className="profile-language">
+        <LanguageSwitcher />
+      </div>
       <ProfileHeader
         profile={profile}
         handleUpload={handleUpload}
@@ -237,7 +246,7 @@ function Profile() {
                 onClick={handleEdit}
                 disabled={uploading || saving}
               >
-{t("profile.edit")}
+                {t("profile.edit")}
               </button>
             </section>
           )}

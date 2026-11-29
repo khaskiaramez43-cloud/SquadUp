@@ -4,9 +4,13 @@ import App from "./App";
 import Home from "./pages/Home";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
-import Dashboard from "./pages/Dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
 import Profile from "./pages/Profile";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./components/DashboardLayout";
+
+import Dashboard from "./pages/DashBoard/DashBoard";
+import ManageGroups from "./pages/manageGroups/manageGroups";
 
 const router = createBrowserRouter([
   {
@@ -29,14 +33,23 @@ const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
           {
-            path: "dashboard",
-            element: <Dashboard />,
+            element: <DashboardLayout />,
+            children: [
+              {
+                path: "dashboard",
+                element: <Dashboard />,
+              },
+              {
+                path: "groups",
+                element: <ManageGroups />,
+              },
+              {
+                path: "profile",
+                element: <Profile />,
+              },
+            ],
           },
         ],
-      },
-      {
-        path: "profile",
-        element: <Profile />,
       },
     ],
   },
