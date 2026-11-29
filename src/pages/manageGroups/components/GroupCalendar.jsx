@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 import {
@@ -10,6 +11,7 @@ export default function GroupCalendar({
   events = [],
   onEventClick
 }) {
+  const { t, i18n } = useTranslation();
   const [currentDate, setCurrentDate] = useState(
     new Date()
   );
@@ -32,7 +34,7 @@ export default function GroupCalendar({
   ).getDate();
 
   const monthName = currentDate.toLocaleString(
-    "en-US",
+    i18n.language === "ar" ? "ar" : "en-US",
     {
       month: "long"
     }
@@ -112,13 +114,12 @@ export default function GroupCalendar({
           <button
             className="sg-calendar-today"
             onClick={() => setCurrentDate(new Date())}
-          >
-            Today
+          >{t("ui.today")}
           </button>
 
           <button
             className="sg-icon-button"
-            aria-label="Previous month"
+            aria-label={t("ui.previous_month")}
             onClick={previousMonth}
           >
             <ChevronLeft size={19} />
@@ -126,7 +127,7 @@ export default function GroupCalendar({
 
           <button
             className="sg-icon-button"
-            aria-label="Next month"
+            aria-label={t("ui.next_month")}
             onClick={nextMonth}
           >
             <ChevronRight size={19} />
@@ -141,13 +142,13 @@ export default function GroupCalendar({
       <div className="sg-calendar-grid">
 
         {[
-          "Sun",
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat"
+          t("ui.sun"),
+          t("ui.mon"),
+          t("ui.tue"),
+          t("ui.wed"),
+          t("ui.thu"),
+          t("ui.fri"),
+          t("ui.sat")
         ].map(day => (
 
           <div
@@ -214,13 +215,11 @@ export default function GroupCalendar({
       <div className="sg-calendar-legend">
 
         <span>
-          <i className="active-event" />
-          Scheduled event
+          <i className="active-event" />{t("ui.scheduled_event")}
         </span>
 
         <span>
-          <i className="cancelled-event" />
-          Cancelled event
+          <i className="cancelled-event" />{t("ui.cancelled_event")}
         </span>
 
       </div>

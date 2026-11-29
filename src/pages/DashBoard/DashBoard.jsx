@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
 
@@ -24,6 +25,7 @@ const defaultParticipants = {
 };
 
 export default function DashBoard() {
+  const { t, i18n } = useTranslation();
   const [selectedHobby, setSelectedHobby] = useState(null);
   const [activities, setActivities] = useState([]);
 
@@ -128,12 +130,12 @@ export default function DashBoard() {
     const capacity = Number(maxParticipants);
 
     if (!selectedHobby || !activityName.trim()) {
-      setActivityError("Please enter an activity name.");
+      setActivityError(t("ui.please_enter_an_activity_name"));
       return;
     }
 
     if (!Number.isInteger(capacity) || capacity < 1) {
-      setActivityError("Please enter a valid number of participants.");
+      setActivityError(t("ui.please_enter_a_valid_number_of_participants"));
 
       return;
     }
@@ -147,7 +149,7 @@ export default function DashBoard() {
       } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        throw new Error("User is not authenticated.");
+        throw new Error(t("ui.user_is_not_authenticated"));
       }
 
       console.log("Creating activity as:", user.id);
@@ -172,7 +174,7 @@ export default function DashBoard() {
     } catch (error) {
       console.error("Error creating activity:", error.message);
 
-      setActivityError(error.message || "Failed to create activity.");
+      setActivityError(error.message || t("ui.failed_to_create_activity"));
     } finally {
       setIsCreating(false);
     }
@@ -189,7 +191,7 @@ export default function DashBoard() {
     } = await supabase.auth.getUser();
 
     if (userError || !user) {
-      throw new Error("You are not authenticated.");
+      throw new Error(t("ui.you_are_not_authenticated"));
     }
 
     const { data: activity, error: activityError } = await supabase
@@ -207,7 +209,7 @@ export default function DashBoard() {
     console.log("Current user:", user.id);
 
     if (activity.created_by !== user.id) {
-      throw new Error("Only the activity creator can remove it.");
+      throw new Error(t("ui.only_the_activity_creator_can_remove_it"));
     }
 
     const { data, error } = await supabase
@@ -221,7 +223,7 @@ export default function DashBoard() {
     }
 
     if (!data?.length) {
-      throw new Error("Deletion denied. Check database permissions.");
+      throw new Error(t("ui.deletion_denied_check_database_permissions"));
     }
 
     setActivities((previous) =>
@@ -240,7 +242,7 @@ export default function DashBoard() {
       previous.map((activity) => {
         if (
           activity.id !== id ||
-          activity.participants.includes("You") ||
+          activity.participants.includes(t("ui.you")) ||
           activity.participants.length >= activity.maxParticipants
         ) {
           return activity;
@@ -248,7 +250,7 @@ export default function DashBoard() {
 
         return {
           ...activity,
-          participants: [...activity.participants, "You"],
+          participants: [...activity.participants, t("ui.you")],
         };
       }),
     );
@@ -336,7 +338,7 @@ export default function DashBoard() {
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label="Create activity"
+            aria-label={t("ui.create_activity")}
           >
             <AddActivityForm
               selectedHobby={selectedHobby}
@@ -349,7 +351,7 @@ export default function DashBoard() {
             />
 
             {isCreating && (
-              <p className="addActivityLoading">Creating activity...</p>
+              <p className="addActivityLoading">{t("ui.creating_activity")}</p>
             )}
 
             {activityError && (

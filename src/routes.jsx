@@ -12,6 +12,8 @@ import DashboardLayout from "./components/DashboardLayout";
 import Dashboard from "./pages/DashBoard/DashBoard";
 import ManageGroups from "./pages/manageGroups/manageGroups";
 
+import { Courses, Shop } from "./pages/CoursesShop";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -43,6 +45,8 @@ const router = createBrowserRouter([
                 path: "groups",
                 element: <ManageGroups />,
               },
+              { path: "courses", element: <Courses /> },
+              { path: "shop", element: <Shop /> },
               {
                 path: "profile",
                 element: <Profile />,

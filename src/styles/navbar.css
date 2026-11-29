@@ -116,3 +116,6 @@
   background: #ef4444;
   color: white;
 }
+.squad-navbar { height: auto; min-height: 72px; flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+.squad-nav-links { flex-wrap: wrap; gap: 6px; }
+.squad-nav-links a { padding: 9px 11px; }

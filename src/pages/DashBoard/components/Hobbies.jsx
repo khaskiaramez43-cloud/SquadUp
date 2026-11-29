@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import {
   Volleyball,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 
 export default function Hobbies({ selectedHobby, onSelect }) {
+  const { t, i18n } = useTranslation();
   const hobbies = [
     { name: "Football", Icon: Volleyball },
     { name: "Baseball", Icon: CircleDot },
@@ -37,7 +39,7 @@ export default function Hobbies({ selectedHobby, onSelect }) {
           }
         >
           <Icon size={32} />
-          {name}
+          {t("ui." + name.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { defaultValue: name })}
         </button>
       ))}
     </section>

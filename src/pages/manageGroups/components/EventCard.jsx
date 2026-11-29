@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 import {
@@ -22,6 +23,7 @@ export default function EventCard({
   canEdit,
   onCancel
 }) {
+  const { t, i18n } = useTranslation();
   const [responseError, setResponseError] = useState("");
   const [isResponding, setIsResponding] = useState(false);
   const [showParticipants, setShowParticipants] = useState(false);
@@ -51,11 +53,11 @@ export default function EventCard({
 
   const day = date.getDate();
 
-  const month = date.toLocaleDateString("en-US", {
+  const month = date.toLocaleDateString(i18n.language === "ar" ? "ar" : "en-US", {
     month: "short"
   });
 
-  const weekday = date.toLocaleDateString("en-US", {
+  const weekday = date.toLocaleDateString(i18n.language === "ar" ? "ar" : "en-US", {
     weekday: "long"
   });
 
@@ -78,7 +80,7 @@ export default function EventCard({
 
     } catch (error) {
       setResponseError(
-        error.message || "Failed to update response."
+        error.message || t("ui.failed_to_update_response")
       );
 
     } finally {
@@ -112,18 +114,16 @@ export default function EventCard({
             <h3>{event.name}</h3>
 
             {isCancelled && (
-              <span className="sg-cancelled-label">
-                Cancelled
+              <span className="sg-cancelled-label">{t("ui.cancelled")}
               </span>
             )}
 
             {event.recurrence_id && (
               <span
                 className="sg-recurring-label"
-                title="Recurring event"
+                title={t("ui.recurring_event")}
               >
-                <Repeat size={14} />
-                Recurring
+                <Repeat size={14} />{t("ui.recurring")}
               </span>
             )}
 
@@ -154,7 +154,7 @@ export default function EventCard({
 
             <button
               className="sg-icon-button"
-              aria-label="Event options"
+              aria-label={t("ui.event_options")}
               aria-expanded={showActions}
               onClick={() =>
                 setShowActions(prev => !prev)
@@ -172,8 +172,7 @@ export default function EventCard({
                     onEdit(event);
                   }}
                 >
-                  <Pencil size={15} />
-                  Edit Event
+                  <Pencil size={15} />{t("ui.edit_event")}
                 </button>
 
                 <button
@@ -183,8 +182,7 @@ export default function EventCard({
                     onCancel(event);
                   }}
                 >
-                  <Ban size={15} />
-                  Cancel Event
+                  <Ban size={15} />{t("ui.cancel_event")}
                 </button>
 
               </div>
@@ -210,19 +208,19 @@ export default function EventCard({
         <div className="sg-summary-item going">
           <Check size={16} />
           <strong>{accepted}</strong>
-          <span>Going</span>
+          <span>{t("ui.going")}</span>
         </div>
 
         <div className="sg-summary-item declined">
           <X size={16} />
           <strong>{declined}</strong>
-          <span>Declined</span>
+          <span>{t("ui.declined")}</span>
         </div>
 
         <div className="sg-summary-item pending">
           <Minus size={16} />
           <strong>{pending}</strong>
-          <span>Pending</span>
+          <span>{t("ui.pending")}</span>
         </div>
 
       </div>
@@ -262,7 +260,7 @@ export default function EventCard({
 
         <div className="sg-personal-response">
 
-          <span>Your response</span>
+          <span>{t("ui.your_response")}</span>
 
           <div className="sg-response-options">
 
@@ -278,8 +276,7 @@ export default function EventCard({
               }
               onClick={() => handleResponse("yes")}
             >
-              <Check size={17} />
-              Going
+              <Check size={17} />{t("ui.going")}
             </button>
 
             <button
@@ -294,8 +291,7 @@ export default function EventCard({
               }
               onClick={() => handleResponse("no")}
             >
-              <X size={17} />
-              Not Going
+              <X size={17} />{t("ui.not_going")}
             </button>
 
             <button
@@ -310,8 +306,7 @@ export default function EventCard({
               }
               onClick={() => handleResponse("pending")}
             >
-              <Minus size={17} />
-              Pending
+              <Minus size={17} />{t("ui.pending")}
             </button>
 
           </div>
@@ -338,8 +333,7 @@ export default function EventCard({
 
         <Users size={17} />
 
-        <span>
-          Participants ({participants.length})
+        <span>{t("ui.participants__")}{participants.length})
         </span>
 
         <ChevronDown
@@ -356,7 +350,7 @@ export default function EventCard({
         <div className="sg-event-participants">
 
           {participants.length === 0 && (
-            <p>No participants yet.</p>
+            <p>{t("ui.no_participants_yet_")}</p>
           )}
 
           {participants.map((member, index) => (
@@ -376,10 +370,10 @@ export default function EventCard({
 
               <span className="sg-participant-name">
 
-                {member.username || "Unknown user"}
+                {member.username || t("ui.unknown_user")}
 
                 {member.id === currentUserId && (
-                  <small> (You)</small>
+                  <small>{t("ui.you_")}</small>
                 )}
 
               </span>
@@ -387,22 +381,19 @@ export default function EventCard({
               {member.status === "yes" ? (
 
                 <span className="sg-participant-status going">
-                  <Check size={14} />
-                  Going
+                  <Check size={14} />{t("ui.going")}
                 </span>
 
               ) : member.status === "no" ? (
 
                 <span className="sg-participant-status declined">
-                  <X size={14} />
-                  Declined
+                  <X size={14} />{t("ui.declined")}
                 </span>
 
               ) : (
 
                 <span className="sg-participant-status pending">
-                  <Minus size={14} />
-                  Pending
+                  <Minus size={14} />{t("ui.pending")}
                 </span>
 
               )}

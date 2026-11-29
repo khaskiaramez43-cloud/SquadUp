@@ -1,11 +1,14 @@
-import { Home, Users, CircleUserRound } from "lucide-react";
+import { Home, Users, CircleUserRound, BookOpen, ShoppingBag } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { LogOut } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "./LanguageSwitcher";
 import "../styles/navbar.css";
 
 export default function NavBar() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   async function handleSignOut() {
     const { error } = await supabase.auth.signOut();
 
@@ -24,24 +27,27 @@ export default function NavBar() {
       </div>
 
       <div className="squad-nav-links">
+        <LanguageSwitcher />
         <NavLink to="/dashboard" end>
           <Home size={19} />
-          Home
+          {t("nav.home")}
         </NavLink>
 
         <NavLink to="/groups">
           <Users size={19} />
-          Manage Your Groups
+          {t("nav.groups")}
         </NavLink>
 
+        <NavLink to="/courses"><BookOpen size={19} />{t("nav.courses")}</NavLink>
+        <NavLink to="/shop"><ShoppingBag size={19} />{t("nav.shop")}</NavLink>
         <NavLink to="/profile">
           <CircleUserRound size={19} />
-          Profile
+          {t("nav.profile")}
         </NavLink>
 
         <button className="squad-logout" onClick={handleSignOut}>
           <LogOut size={19} />
-          Sign Out
+          {t("auth.signOut")}
         </button>
       </div>
     </nav>

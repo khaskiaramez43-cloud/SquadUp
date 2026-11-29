@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import {
   Users,
@@ -30,6 +31,7 @@ export default function CreateGroupModal({
   onCreate,
   errorMessage
 }) {
+  const { t, i18n } = useTranslation();
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [hobby, setHobby] = useState("");
@@ -88,26 +90,23 @@ export default function CreateGroupModal({
             className="squad-create-close"
             onClick={onClose}
             disabled={isSubmitting}
-            aria-label="Close"
+            aria-label={t("ui.close")}
           >
             <X size={21} />
           </button>
 
           <div className="squad-create-brand">
-            <Users size={16} />
-            SQUADUP COMMUNITY
+            <Users size={16} />{t("ui.squadup_community")}
           </div>
 
-          <h2 id="squad-create-title">
-            Create your squad.
+          <h2 id="squad-create-title">{t("ui.create_your_squad")}
           </h2>
 
-          <p>
-            Great experiences start with great people.
+          <p>{t("ui.great_experiences_start_with_great_people")}
           </p>
 
           <div className="squad-create-hero-tag">
-            {hobby || "Your next adventure"}
+            {hobby ? t("ui." + hobby.toLowerCase(), { defaultValue: hobby }) : t("ui.your_next_adventure")}
             <ArrowRight size={14} />
           </div>
         </header>
@@ -121,14 +120,13 @@ export default function CreateGroupModal({
 
           <div className="squad-create-field">
             <label htmlFor="squad-name">
-              <Users size={17} />
-              Group name
+              <Users size={17} />{t("ui.group_name_")}
             </label>
 
             <input
               id="squad-name"
               type="text"
-              placeholder="e.g. Weekend Football"
+              placeholder={t("ui.e_g_weekend_football")}
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={isSubmitting}
@@ -138,14 +136,13 @@ export default function CreateGroupModal({
 
           <div className="squad-create-field">
             <label htmlFor="squad-description">
-              <AlignLeft size={17} />
-              About your group
-              <span>Optional</span>
+              <AlignLeft size={17} />{t("ui.about_your_group")}
+              <span>{t("ui.optional")}</span>
             </label>
 
             <textarea
               id="squad-description"
-              placeholder="Tell people what brings your squad together..."
+              placeholder={t("ui.tell_people_what_brings_your_squad_together")}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               disabled={isSubmitting}
@@ -157,12 +154,10 @@ export default function CreateGroupModal({
           <div className="squad-create-field">
 
             <div className="squad-hobby-heading">
-              <LayoutGrid size={17} />
-              Choose your passion
+              <LayoutGrid size={17} />{t("ui.choose_your_passion")}
             </div>
 
-            <p className="squad-hobby-hint">
-              Select the hobby that defines your group.
+            <p className="squad-hobby-hint">{t("ui.select_the_hobby_that_defines_your_group")}
             </p>
 
             <div className="squad-hobby-grid">
@@ -191,7 +186,7 @@ export default function CreateGroupModal({
                   )}
 
                   <span className="squad-hobby-name">
-                    {item}
+                    {t("ui." + item.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { defaultValue: item })}
                   </span>
 
                 </button>
@@ -213,9 +208,9 @@ export default function CreateGroupModal({
           <footer className="squad-create-footer">
 
             <div className="squad-create-selection">
-              <span>YOUR HOBBY</span>
+              <span>{t("ui.your_hobby")}</span>
               <strong>
-                {hobby || "Not selected"}
+                {hobby ? t("ui." + hobby.toLowerCase(), { defaultValue: hobby }) : t("ui.not_selected")}
               </strong>
             </div>
 
@@ -226,8 +221,7 @@ export default function CreateGroupModal({
                 className="squad-create-cancel"
                 onClick={onClose}
                 disabled={isSubmitting}
-              >
-                Cancel
+              >{t("ui.cancel")}
               </button>
 
               <button
@@ -249,8 +243,8 @@ export default function CreateGroupModal({
                 )}
 
                 {isSubmitting
-                  ? "Creating..."
-                  : "Create Squad"}
+                  ? t("ui.creating")
+                  : t("ui.create_squad")}
               </button>
 
             </div>

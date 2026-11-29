@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import {
   CalendarDays,
@@ -28,6 +29,7 @@ export default function CreateEventModal({
   event,
   errorMessage
 }) {
+  const { t, i18n } = useTranslation();
   const [name, setName] = useState(event?.name ?? "");
   const [description, setDescription] = useState(event?.description ?? "");
   const [date, setDate] = useState(event?.date ?? "");
@@ -91,24 +93,23 @@ export default function CreateEventModal({
             className="su-event-close"
             onClick={onClose}
             disabled={isSubmitting}
-            aria-label="Close"
+            aria-label={t("ui.close")}
           >
             <X size={21} />
           </button>
 
           <div className="su-event-brand">
-            <CalendarDays size={16} />
-            SQUADUP EVENT PLANNER
+            <CalendarDays size={16} />{t("ui.squadup_event_planner")}
           </div>
 
           <h2 id="su-event-title">
-            {event ? "Refine your plans." : "Make it happen."}
+            {event ? t("ui.refine_your_plans") : t("ui.make_it_happen")}
           </h2>
 
           <p>
             {event
-              ? "Update the details of your upcoming gathering."
-              : "Bring your squad together for something memorable."}
+              ? t("ui.update_the_details_of_your_upcoming_gathering")
+              : t("ui.bring_your_squad_together_for_something_memorable")}
           </p>
 
           <CalendarDays className="su-event-decoration" />
@@ -123,51 +124,46 @@ export default function CreateEventModal({
           <fieldset disabled={isSubmitting}>
 
             <div className="su-event-section-title">
-              <span>01</span>
-              Event details
+              <span>01</span>{t("ui.event_details")}
             </div>
 
             <div className="su-event-field">
               <label htmlFor="su-event-name">
-                <Calendar size={17} />
-                Event name
+                <Calendar size={17} />{t("ui.event_name")}
               </label>
 
               <input
                 id="su-event-name"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder="e.g. Weekend Football Match"
+                placeholder={t("ui.e_g_weekend_football_match")}
                 required
               />
             </div>
 
             <div className="su-event-field">
               <label htmlFor="su-event-description">
-                <AlignLeft size={17} />
-                Description
-                <small>Optional</small>
+                <AlignLeft size={17} />{t("ui.description")}
+                <small>{t("ui.optional")}</small>
               </label>
 
               <textarea
                 id="su-event-description"
                 value={description}
                 onChange={e => setDescription(e.target.value)}
-                placeholder="What have you planned for your squad?"
+                placeholder={t("ui.what_have_you_planned_for_your_squad")}
               />
             </div>
 
             <div className="su-event-section-title">
-              <span>02</span>
-              When and where
+              <span>02</span>{t("ui.when_and_where")}
             </div>
 
             <div className="su-event-datetime">
 
               <div className="su-event-field">
                 <label htmlFor="su-event-date">
-                  <CalendarDays size={17} />
-                  Date
+                  <CalendarDays size={17} />{t("ui.date")}
                 </label>
 
                 <input
@@ -185,8 +181,7 @@ export default function CreateEventModal({
 
               <div className="su-event-field">
                 <label htmlFor="su-event-time">
-                  <Clock size={17} />
-                  Time
+                  <Clock size={17} />{t("ui.time")}
                 </label>
 
                 <input
@@ -202,15 +197,14 @@ export default function CreateEventModal({
 
             <div className="su-event-field">
               <label htmlFor="su-event-location">
-                <MapPin size={17} />
-                Location
+                <MapPin size={17} />{t("ui.location")}
               </label>
 
               <input
                 id="su-event-location"
                 value={location}
                 onChange={e => setLocation(e.target.value)}
-                placeholder="Where are you meeting?"
+                placeholder={t("ui.where_are_you_meeting")}
                 required
               />
             </div>
@@ -218,8 +212,7 @@ export default function CreateEventModal({
             {!event && (
               <>
                 <div className="su-event-section-title">
-                  <span>03</span>
-                  Event frequency
+                  <span>03</span>{t("ui.event_frequency")}
                 </div>
 
                 <div className="su-repeat-grid">
@@ -244,8 +237,8 @@ export default function CreateEventModal({
                         ? <Calendar size={21} />
                         : <Repeat size={21} />}
 
-                      <strong>{option.label}</strong>
-                      <small>{option.detail}</small>
+                      <strong>{t("ui." + option.label.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { defaultValue: option.label })}</strong>
+                      <small>{t("ui." + option.detail.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { defaultValue: option.detail })}</small>
 
                       {recurrenceType === option.value && (
                         <Check
@@ -261,8 +254,7 @@ export default function CreateEventModal({
                 {recurrenceType !== "none" && (
                   <div className="su-event-field">
                     <label htmlFor="su-event-until">
-                      <Repeat size={17} />
-                      Repeat until
+                      <Repeat size={17} />{t("ui.repeat_until")}
                     </label>
 
                     <input
@@ -283,8 +275,7 @@ export default function CreateEventModal({
             {event?.recurrence_id && (
               <>
                 <div className="su-event-section-title">
-                  <span>03</span>
-                  Apply changes to
+                  <span>03</span>{t("ui.apply_changes_to")}
                 </div>
 
                 <div className="su-event-scope">
@@ -297,8 +288,7 @@ export default function CreateEventModal({
                     }
                     onClick={() => setEditScope("single")}
                   >
-                    <Calendar size={19} />
-                    This event only
+                    <Calendar size={19} />{t("ui.this_event_only")}
                   </button>
 
                   <button
@@ -309,8 +299,7 @@ export default function CreateEventModal({
                     }
                     onClick={() => setEditScope("series")}
                   >
-                    <Repeat size={19} />
-                    All upcoming events in this series
+                    <Repeat size={19} />{t("ui.all_upcoming_events_in_this_series")}
                   </button>
 
                 </div>
@@ -331,8 +320,8 @@ export default function CreateEventModal({
               <CalendarDays size={23} />
 
               <div>
-                <strong>{date || "Choose a date"}</strong>
-                <small>{time || "Choose a time"}</small>
+                <strong>{date || t("ui.choose_a_date")}</strong>
+                <small>{time || t("ui.choose_a_time")}</small>
               </div>
             </div>
 
@@ -343,8 +332,7 @@ export default function CreateEventModal({
                 className="su-event-cancel"
                 onClick={onClose}
                 disabled={isSubmitting}
-              >
-                Cancel
+              >{t("ui.cancel")}
               </button>
 
               <button
@@ -364,8 +352,8 @@ export default function CreateEventModal({
                 )}
 
                 {isSubmitting
-                  ? event ? "Saving..." : "Creating..."
-                  : event ? "Save Changes" : "Create Event"}
+                  ? event ? t("ui.saving") : t("ui.creating")
+                  : event ? t("ui.save_changes") : t("ui.create_event")}
               </button>
 
             </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
 
@@ -29,6 +30,7 @@ import "../../styles/manageGroupsDemo.css";
 import "../../styles/manageGroupsPremium.css";
 
 export default function ManageGroups() {
+  const { t, i18n } = useTranslation();
   const [groups, setGroups] = useState([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [selectedGroupId, setSelectedGroupId] = useState(null);
@@ -85,7 +87,7 @@ export default function ManageGroups() {
     if (error) {
       console.error("Loading groups failed:", error.message);
 
-      setErrorMessage("Failed to load groups. Please try again.");
+      setErrorMessage(t("ui.failed_to_load_groups_please_try_again"));
 
       setIsLoading(false);
       return;
@@ -127,7 +129,7 @@ export default function ManageGroups() {
       } = await supabase.auth.getUser();
 
       if (!user) {
-        setErrorMessage("Authentication required.");
+        setErrorMessage(t("ui.authentication_required"));
         setIsLoading(false);
         return;
       }
@@ -156,7 +158,7 @@ export default function ManageGroups() {
       } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        throw new Error("User is not authenticated.");
+        throw new Error(t("ui.user_is_not_authenticated"));
       }
 
       const { error } = await supabase.from("groups").insert({
@@ -174,7 +176,7 @@ export default function ManageGroups() {
     } catch (error) {
       console.error("Creating group failed:", error.message);
 
-      setGroupFormError("Failed to create group. Please try again.");
+      setGroupFormError(t("ui.failed_to_create_group_please_try_again"));
     }
   }
 
@@ -189,7 +191,7 @@ export default function ManageGroups() {
     } = await supabase.auth.getUser();
 
     if (userError || !user) {
-      throw new Error("User is not authenticated.");
+      throw new Error(t("ui.user_is_not_authenticated"));
     }
 
     const { error } = await supabase.from("group_invitations").insert({
@@ -201,7 +203,7 @@ export default function ManageGroups() {
 
     if (error) {
       if (error.code === "23505") {
-        throw new Error("This user has already been invited.");
+        throw new Error(t("ui.this_user_has_already_been_invited"));
       }
 
       throw new Error(error.message);
@@ -244,11 +246,11 @@ export default function ManageGroups() {
 
         current.setUTCDate(Math.min(originalDay, lastDay));
       } else {
-        throw new Error("Invalid recurrence type");
+        throw new Error(t("ui.invalid_recurrence_type"));
       }
 
       if (dates.length > 365) {
-        throw new Error("Too many recurring events");
+        throw new Error(t("ui.too_many_recurring_events"));
       }
     }
 
@@ -269,7 +271,7 @@ export default function ManageGroups() {
       } = await supabase.auth.getUser();
 
       if (userError || !user) {
-        throw new Error("User is not authenticated.");
+        throw new Error(t("ui.user_is_not_authenticated"));
       }
 
       const recurrenceType = event.recurrenceType || "none";
@@ -278,7 +280,7 @@ export default function ManageGroups() {
         recurrenceType !== "none" &&
         (!event.repeatUntil || event.repeatUntil < event.date)
       ) {
-        throw new Error("Please select a valid repeat end date.");
+        throw new Error(t("ui.please_select_a_valid_repeat_end_date"));
       }
 
       const dates = generateEventDates(
@@ -315,7 +317,7 @@ export default function ManageGroups() {
       console.error("Creating event failed:", error.message);
 
       setEventFormError(
-        error.message || "Failed to create event. Please try again.",
+        error.message || t("ui.failed_to_create_event_please_try_again"),
       );
     }
   }
@@ -331,11 +333,11 @@ export default function ManageGroups() {
     } = await supabase.auth.getUser();
 
     if (userError || !user) {
-      throw new Error("User is not authenticated.");
+      throw new Error(t("ui.user_is_not_authenticated"));
     }
 
     if (user.id !== memberId) {
-      throw new Error("You can only update your own response.");
+      throw new Error(t("ui.you_can_only_update_your_own_response"));
     }
 
     const { error } = await supabase
@@ -380,7 +382,7 @@ export default function ManageGroups() {
     } catch (error) {
       console.error("Editing group failed:", error.message);
 
-      setGroupFormError("Failed to edit group. Please try again.");
+      setGroupFormError(t("ui.failed_to_edit_group_please_try_again"));
     }
   }
 
@@ -408,11 +410,11 @@ export default function ManageGroups() {
 
   function openDeleteConfirmation() {
     setConfirmation({
-      title: "Delete Group?",
+      title: t("ui.delete_group_"),
 
-      message: `Are you sure you want to permanently delete "${selectedGroup.name}"? This action cannot be undone.`,
+      message: t("ui.delete_confirmation", { name: selectedGroup.name }),
 
-      confirmText: "Delete Group",
+      confirmText: t("ui.delete_group"),
       onConfirm: deleteGroup,
     });
   }
@@ -438,11 +440,11 @@ export default function ManageGroups() {
 
   function openLeaveConfirmation() {
     setConfirmation({
-      title: "Leave Group?",
+      title: t("ui.leave_group_"),
 
-      message: `Are you sure you want to leave "${selectedGroup.name}"?`,
+      message: t("ui.leave_confirmation", { name: selectedGroup.name }),
 
-      confirmText: "Leave Group",
+      confirmText: t("ui.leave_group"),
       onConfirm: leaveGroup,
     });
   }
@@ -501,7 +503,7 @@ export default function ManageGroups() {
       if (error) throw error;
 
       if (!data?.length) {
-        throw new Error("No events were updated.");
+        throw new Error(t("ui.no_events_were_updated"));
       }
 
       setEditingEvent(null);
@@ -512,7 +514,7 @@ export default function ManageGroups() {
       console.error("Editing event failed:", error.message);
 
       setEventFormError(
-        error.message || "Failed to edit event. Please try again.",
+        error.message || t("ui.failed_to_edit_event_please_try_again"),
       );
     }
   }
@@ -551,7 +553,7 @@ export default function ManageGroups() {
     if (error || !data?.length) {
       console.error(
         "Cancelling event failed:",
-        error?.message || "No events cancelled",
+        error?.message || t("ui.no_events_cancelled"),
       );
 
       return;
@@ -699,9 +701,9 @@ export default function ManageGroups() {
 
       <header className="su-groups-compact-header">
         <div>
-          <h1>Manage your groups</h1>
+          <h1>{t("ui.manage_your_groups")}</h1>
 
-          <p>Find your people. Make plans.</p>
+          <p>{t("ui.find_your_people_make_plans")}</p>
         </div>
 
         <div className="su-groups-header-actions">
@@ -715,8 +717,7 @@ export default function ManageGroups() {
             className="su-groups-create"
             onClick={() => setShowCreateModal(true)}
           >
-            <Plus size={21} />
-            Create Group
+            <Plus size={21} />{t("ui.create_group")}
           </button>
         </div>
       </header>
@@ -731,7 +732,7 @@ export default function ManageGroups() {
 
           <div>
             <strong>{groups.length}</strong>
-            <p>Your groups</p>
+            <p>{t("ui.your_groups_")}</p>
           </div>
         </div>
 
@@ -742,7 +743,7 @@ export default function ManageGroups() {
 
           <div>
             <strong>{upcomingEvents}</strong>
-            <p>Upcoming events</p>
+            <p>{t("ui.upcoming_events")}</p>
           </div>
         </div>
       </section>
@@ -752,7 +753,7 @@ export default function ManageGroups() {
       <section className="su-groups-content">
         <div className="su-groups-section-header">
           <div>
-            <h2>Your groups</h2>
+            <h2>{t("ui.your_groups_")}</h2>
           </div>
 
           <span className="su-groups-count">
@@ -777,9 +778,9 @@ export default function ManageGroups() {
           <div className="su-groups-empty">
             <RefreshCw size={35} className="su-groups-spinner" />
 
-            <h3>Loading your groups</h3>
+            <h3>{t("ui.loading_your_groups")}</h3>
 
-            <p>Getting your communities ready...</p>
+            <p>{t("ui.getting_your_communities_ready")}</p>
           </div>
         ) : errorMessage ? (
           /* ERROR STATE */
@@ -787,7 +788,7 @@ export default function ManageGroups() {
           <div className="su-groups-empty">
             <AlertCircle size={38} />
 
-            <h3>Something went wrong</h3>
+            <h3>{t("ui.something_went_wrong")}</h3>
 
             <p>{errorMessage}</p>
 
@@ -795,8 +796,7 @@ export default function ManageGroups() {
               type="button"
               className="su-groups-create"
               onClick={loadGroups}
-            >
-              Try Again
+            >{t("ui.try_again")}
             </button>
           </div>
         ) : filteredGroups.length === 0 ? (
@@ -809,14 +809,14 @@ export default function ManageGroups() {
 
             <h3>
               {groups.length === 0
-                ? "Your community starts here."
-                : "No matching groups"}
+                ? t("ui.your_community_starts_here")
+                : t("ui.no_matching_groups")}
             </h3>
 
             <p>
               {groups.length === 0
-                ? "Create your first group and invite your friends."
-                : "Try another hobby or search term."}
+                ? t("ui.create_your_first_group_and_invite_your_friends")
+                : t("ui.try_another_hobby_or_search_term")}
             </p>
 
             {groups.length === 0 ? (
@@ -825,8 +825,7 @@ export default function ManageGroups() {
                 className="su-groups-create"
                 onClick={() => setShowCreateModal(true)}
               >
-                <Plus size={18} />
-                Create Your First Group
+                <Plus size={18} />{t("ui.create_your_first_group")}
               </button>
             ) : (
               <button
@@ -836,8 +835,7 @@ export default function ManageGroups() {
                   setSearchQuery("");
                   setSelectedHobby("All");
                 }}
-              >
-                Clear Filters
+              >{t("ui.clear_filters")}
               </button>
             )}
           </div>
@@ -863,7 +861,7 @@ export default function ManageGroups() {
                   }}
                 >
                   <span className="su-group-hobby">
-                    {group.hobby || "General"}
+                    {group.hobby ? t("ui." + group.hobby.toLowerCase(), { defaultValue: group.hobby }) : t("ui.general")}
                   </span>
 
                   <span className="su-group-open">
@@ -877,7 +875,7 @@ export default function ManageGroups() {
 
                 <div className="su-group-body">
                   <p className="su-group-description">
-                    {group.description || "No description yet."}
+                    {group.description || t("ui.no_description_yet")}
                   </p>
 
                   <div className="su-group-card-footer">
@@ -901,7 +899,7 @@ export default function ManageGroups() {
 
                     {/* UPCOMING EVENTS */}
 
-                    <span className="su-group-events" title="Upcoming events">
+                    <span className="su-group-events" title={t("ui.upcoming_events")}>
                       <CalendarDays size={15} />
 
                       {getUpcomingEvents(group).length}
@@ -922,9 +920,9 @@ export default function ManageGroups() {
                 <Plus size={30} />
               </div>
 
-              <h3>Start something new</h3>
+              <h3>{t("ui.start_something_new")}</h3>
 
-              <p>Create another community</p>
+              <p>{t("ui.create_another_community")}</p>
             </button>
           </div>
         )}

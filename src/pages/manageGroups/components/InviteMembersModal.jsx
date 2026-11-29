@@ -1,7 +1,9 @@
+import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { supabase } from "../../../lib/supabase";
 
 export default function InviteMembersModal({ group, onClose, onInvite }) {
+  const { t, i18n } = useTranslation();
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState([]);
   const [invitations, setInvitations] = useState([]);
@@ -58,7 +60,7 @@ export default function InviteMembersModal({ group, onClose, onInvite }) {
       console.error("Sending invitation failed:", error.message);
 
       setInviteError(
-        error.message || "Failed to send invitation. Please try again.",
+        error.message || t("ui.failed_to_send_invitation_please_try_again"),
       );
     } finally {
       setInvitingUserId(null);
@@ -69,14 +71,14 @@ export default function InviteMembersModal({ group, onClose, onInvite }) {
     <div className="invite-overlay" onClick={onClose}>
       <div className="invite-modal" onClick={(e) => e.stopPropagation()}>
         <div className="invite-header">
-          <h2>Invite Members</h2>
+          <h2>{t("ui.invite_members")}</h2>
           <button onClick={onClose}>×</button>
         </div>
 
         <input
           className="invite-search"
           type="text"
-          placeholder="Search by username..."
+          placeholder={t("ui.search_by_username")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -114,20 +116,20 @@ export default function InviteMembersModal({ group, onClose, onInvite }) {
                   onClick={() => handleInvite(user)}
                 >
                   {isMember
-                    ? "Member"
+                    ? t("ui.member")
                     : isPending
-                      ? "Pending"
+                      ? t("ui.pending")
                       : isDeclined
-                        ? "Declined"
+                        ? t("ui.declined")
                         : invitation
-                          ? "Invited"
-                          : "+ Invite"}
+                          ? t("ui.invited")
+                          : t("ui.invite")}
                 </button>
               </div>
             );
           })}
 
-          {filteredUsers.length === 0 && <p>No users found.</p>}
+          {filteredUsers.length === 0 && <p>{t("ui.no_users_found")}</p>}
         </div>
       </div>
     </div>

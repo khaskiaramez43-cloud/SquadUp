@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   X,
   Users,
@@ -16,10 +17,11 @@ export default function ActivityModal({
   onJoin,
   onLeave
 }) {
+  const { t, i18n } = useTranslation();
   if (!activity) return null;
 
   const participants = activity.participants ?? [];
-  const isJoined = participants.includes("You");
+  const isJoined = participants.includes(t("ui.you"));
 
   const isFull =
     participants.length >= activity.maxParticipants;
@@ -67,7 +69,7 @@ export default function ActivityModal({
           <button
             className="su-activity-close"
             onClick={onClose}
-            aria-label="Close activity"
+            aria-label={t("ui.close_activity")}
           >
             <X size={21} />
           </button>
@@ -75,7 +77,7 @@ export default function ActivityModal({
           <div className="su-activity-heading">
 
             <span className="su-activity-hobby">
-              {activity.hobby}
+              {t("ui." + activity.hobby.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { defaultValue: activity.hobby })}
             </span>
 
             <h2 id="activity-title">
@@ -98,7 +100,7 @@ export default function ActivityModal({
 
               <div className="su-activity-capacity-title">
                 <Users size={21} />
-                <span>Participants</span>
+                <span>{t("ui.participants")}</span>
               </div>
 
               <strong>
@@ -111,7 +113,7 @@ export default function ActivityModal({
             <div
               className="su-activity-progress"
               role="progressbar"
-              aria-label="Activity capacity"
+              aria-label={t("ui.activity_capacity")}
               aria-valuenow={progress}
               aria-valuemin={0}
               aria-valuemax={100}
@@ -124,7 +126,7 @@ export default function ActivityModal({
 
             <p className="su-activity-spots">
               {isFull
-                ? "This activity is full"
+                ? t("ui.this_activity_is_full")
                 : `${availableSpots} ${
                     availableSpots === 1 ? "spot" : "spots"
                   } available`}
@@ -136,7 +138,7 @@ export default function ActivityModal({
 
           <div className="su-activity-members">
 
-            <h3>Who's joining?</h3>
+            <h3>{t("ui.who_s_joining")}</h3>
 
             {participants.length === 0 ? (
 
@@ -146,9 +148,9 @@ export default function ActivityModal({
                   <Users size={30} />
                 </div>
 
-                <h4>No participants yet</h4>
+                <h4>{t("ui.no_participants_yet")}</h4>
 
-                <p>Be the first to join this activity.</p>
+                <p>{t("ui.be_the_first_to_join_this_activity")}</p>
 
               </div>
 
@@ -171,8 +173,7 @@ export default function ActivityModal({
 
                     {participant === "You" && (
                       <span className="su-activity-you">
-                        <CheckCircle2 size={15} />
-                        Joined
+                        <CheckCircle2 size={15} />{t("ui.joined")}
                       </span>
                     )}
 
@@ -196,8 +197,7 @@ export default function ActivityModal({
                 className="su-activity-leave"
                 onClick={() => onLeave(activity.id)}
               >
-                <UserMinus size={20} />
-                Leave Activity
+                <UserMinus size={20} />{t("ui.leave_activity")}
               </button>
 
             ) : (
@@ -210,8 +210,8 @@ export default function ActivityModal({
                 <UserPlus size={20} />
 
                 {isFull
-                  ? "Activity Full"
-                  : "Join Activity"}
+                  ? t("ui.activity_full")
+                  : t("ui.join_activity")}
 
               </button>
 

@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "../components/LanguageSwitcher";
 import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import ProfileHeader from "../components/profile/ProfileHeader";
@@ -187,9 +186,6 @@ function Profile() {
 
   return (
     <div className="profile-page">
-      <div className="profile-language">
-        <LanguageSwitcher />
-      </div>
       <ProfileHeader
         profile={profile}
         handleUpload={handleUpload}

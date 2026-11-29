@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 import ActivityCard from "./ActivityCard";
 
@@ -9,6 +10,7 @@ export default function Activities({
   onRemove,
   onAdd
 }) {
+  const { t, i18n } = useTranslation();
   return (
     <section className="activitiesContainer">
       <section
@@ -18,7 +20,7 @@ export default function Activities({
             : ""
         }`}
       >
-        <h2>Find Activities Nearby</h2>
+        <h2>{t("ui.find_activities_nearby")}</h2>
       </section>
 
       <section className="activitiesGrid">
@@ -38,7 +40,7 @@ export default function Activities({
             onClick={onAdd}
           >
             <span>+</span>
-            <h3>Add Activity</h3>
+            <h3>{t("ui.add_activity")}</h3>
           </section>
         )}
       </section>

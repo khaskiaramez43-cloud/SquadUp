@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Plus, X, Users } from "lucide-react";
 
 export default function AddActivityForm({
@@ -9,6 +10,7 @@ export default function AddActivityForm({
   onCreate,
   onCancel
 }) {
+  const { t, i18n } = useTranslation();
   return (
     <form
       className="addActivityForm"
@@ -17,24 +19,22 @@ export default function AddActivityForm({
         onCreate();
       }}
     >
-      <h3>Create {selectedHobby} Activity</h3>
+      <h3>{t("ui.create")} {selectedHobby}{t("ui.activity")}</h3>
 
-      <label htmlFor="activityName">
-        Activity Name
+      <label htmlFor="activityName">{t("ui.activity_name")}
       </label>
 
       <input
         id="activityName"
         type="text"
-        placeholder="Enter activity name"
+        placeholder={t("ui.enter_activity_name")}
         value={activityName}
         onChange={e => setActivityName(e.target.value)}
         required
       />
 
       <label htmlFor="maxParticipants">
-        <Users size={16} />
-        Maximum Participants
+        <Users size={16} />{t("ui.maximum_participants")}
       </label>
 
       <input
@@ -54,16 +54,14 @@ export default function AddActivityForm({
           Number(maxParticipants) < 1
         }
       >
-        <Plus size={18} />
-        Create Activity
+        <Plus size={18} />{t("ui.create_activity_")}
       </button>
 
       <button
         type="button"
         onClick={onCancel}
       >
-        <X size={18} />
-        Cancel
+        <X size={18} />{t("ui.cancel")}
       </button>
     </form>
   );

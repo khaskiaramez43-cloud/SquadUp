@@ -1,12 +1,14 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 export default function ConfirmationModal({
   title,
   message,
-  confirmText = "Confirm",
+  confirmText = t("ui.confirm"),
   onConfirm,
   onClose
 }) {
+  const { t, i18n } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -21,7 +23,7 @@ export default function ConfirmationModal({
 
     } catch (error) {
       setErrorMessage(
-        error.message || "Something went wrong. Please try again."
+        error.message || t("ui.something_went_wrong_please_try_again")
       );
 
     } finally {
@@ -57,8 +59,7 @@ export default function ConfirmationModal({
             className="confirmation-cancel-btn"
             onClick={onClose}
             disabled={isSubmitting}
-          >
-            Cancel
+          >{t("ui.cancel")}
           </button>
 
           <button
@@ -67,7 +68,7 @@ export default function ConfirmationModal({
             onClick={handleConfirm}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Processing..." : confirmText}
+            {isSubmitting ? t("ui.processing") : confirmText}
           </button>
         </div>
       </div>

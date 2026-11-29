@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Search, X, LayoutGrid } from "lucide-react";
 import hobbyImages from "../../../data/hobbyImages";
 
@@ -7,6 +8,7 @@ export default function GroupFilters({
   selectedHobby,
   setSelectedHobby
 }) {
+  const { t, i18n } = useTranslation();
   const hobbies = Object.keys(hobbyImages);
 
   return (
@@ -17,8 +19,8 @@ export default function GroupFilters({
 
         <input
           type="text"
-          placeholder="Search your communities..."
-          aria-label="Search groups"
+          placeholder={t("ui.search_your_communities")}
+          aria-label={t("ui.search_groups")}
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
         />
@@ -26,7 +28,7 @@ export default function GroupFilters({
         {searchQuery && (
           <button
             type="button"
-            aria-label="Clear search"
+            aria-label={t("ui.clear_search")}
             onClick={() => setSearchQuery("")}
           >
             <X size={17} />
@@ -42,8 +44,7 @@ export default function GroupFilters({
           className={selectedHobby === "All" ? "selected" : ""}
           onClick={() => setSelectedHobby("All")}
         >
-          <LayoutGrid size={15} />
-          All hobbies
+          <LayoutGrid size={15} />{t("ui.all_hobbies")}
         </button>
 
         {hobbies.map(hobby => (
@@ -66,7 +67,7 @@ export default function GroupFilters({
                 backgroundImage: `url("${hobbyImages[hobby]}")`
               }}
             />
-            {hobby}
+            {t("ui." + hobby.toLowerCase().replace(/[^a-z0-9]+/g, "_"), { defaultValue: hobby })}
           </button>
         ))}
 

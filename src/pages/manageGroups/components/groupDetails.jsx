@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import EventCard from "./EventCard";
 import GroupCalendar from "./GroupCalendar";
@@ -33,6 +34,7 @@ export default function GroupDetails({
   onEditEvent,
   onCancelEvent
 }) {
+  const { t, i18n } = useTranslation();
   const events = group.events ?? [];
   const members = group.members ?? [];
 
@@ -73,12 +75,10 @@ export default function GroupDetails({
           className="sg-back-button"
           onClick={onBack}
         >
-          <ArrowLeft size={18} />
-          Back to Groups
+          <ArrowLeft size={18} />{t("ui.back_to_groups")}
         </button>
 
-        <div className="sg-navigation-label">
-          Your Groups / {group.name}
+        <div className="sg-navigation-label">{t("ui.your_groups")} {group.name}
         </div>
 
       </div>
@@ -96,7 +96,7 @@ export default function GroupDetails({
           }}
         >
           <span className="sg-hobby-tag">
-            {group.hobby || "General"}
+            {group.hobby ? t("ui." + group.hobby.toLowerCase(), { defaultValue: group.hobby }) : t("ui.general")}
           </span>
         </div>
 
@@ -108,25 +108,24 @@ export default function GroupDetails({
 
             <p>
               {group.description ||
-                "No description provided."}
+                t("ui.no_description_provided")}
             </p>
 
             <div className="sg-hero-meta">
 
               <span>
                 <Users size={16} />
-                {members.length} members
+                {members.length}{t("ui.members")}
               </span>
 
               <span>
                 <CalendarDays size={16} />
-                {events.length} events
+                {events.length}{t("ui.events")}
               </span>
 
               {isOwner && (
                 <span className="sg-owner-label">
-                  <ShieldCheck size={16} />
-                  Group Admin
+                  <ShieldCheck size={16} />{t("ui.group_admin")}
                 </span>
               )}
 
@@ -140,8 +139,7 @@ export default function GroupDetails({
               className="sg-primary-button"
               onClick={onInvite}
             >
-              <UserPlus size={18} />
-              Invite Members
+              <UserPlus size={18} />{t("ui.invite_members")}
             </button>
 
             {/* GROUP SETTINGS */}
@@ -150,8 +148,8 @@ export default function GroupDetails({
 
               <button
                 className="sg-icon-button"
-                title="Group settings"
-                aria-label="Group settings"
+                title={t("ui.group_settings")}
+                aria-label={t("ui.group_settings")}
                 aria-expanded={showSettings}
                 onClick={() =>
                   setShowSettings(prev => !prev)
@@ -171,8 +169,7 @@ export default function GroupDetails({
                           onEdit();
                         }}
                       >
-                        <Pencil size={16} />
-                        Edit Group
+                        <Pencil size={16} />{t("ui.edit_group")}
                       </button>
 
                       <button
@@ -182,8 +179,7 @@ export default function GroupDetails({
                           onDelete();
                         }}
                       >
-                        <Trash2 size={16} />
-                        Delete Group
+                        <Trash2 size={16} />{t("ui.delete_group")}
                       </button>
                     </>
                   )}
@@ -196,8 +192,7 @@ export default function GroupDetails({
                         onLeave();
                       }}
                     >
-                      <LogOut size={16} />
-                      Leave Group
+                      <LogOut size={16} />{t("ui.leave_group")}
                     </button>
                   )}
 
@@ -224,7 +219,7 @@ export default function GroupDetails({
 
             <div className="sg-panel-title">
               <Users size={20} />
-              <h2>Members</h2>
+              <h2>{t("ui.members_")}</h2>
             </div>
 
             <span className="sg-count">
@@ -237,7 +232,7 @@ export default function GroupDetails({
 
             <div className="sg-small-empty">
               <Users size={30} />
-              <p>No members yet.</p>
+              <p>{t("ui.no_members_yet")}</p>
             </div>
 
           ) : (
@@ -267,15 +262,15 @@ export default function GroupDetails({
                     <div className="sg-member-information">
 
                       <strong>
-                        {member.username || "Unknown user"}
+                        {member.username || t("ui.unknown_user")}
 
                         {member.id === currentUserId && (
-                          <small> (You)</small>
+                          <small>{t("ui.you_")}</small>
                         )}
                       </strong>
 
                       <span>
-                        {isAdmin ? "Admin" : "Member"}
+                        {isAdmin ? t("ui.admin") : t("ui.member")}
                       </span>
 
                     </div>
@@ -299,8 +294,7 @@ export default function GroupDetails({
             className="sg-invite-outline"
             onClick={onInvite}
           >
-            <UserPlus size={17} />
-            Invite Members
+            <UserPlus size={17} />{t("ui.invite_members")}
           </button>
 
         </aside>
@@ -313,7 +307,7 @@ export default function GroupDetails({
 
             <div className="sg-panel-title">
               <CalendarDays size={22} />
-              <h2>Events</h2>
+              <h2>{t("ui.events_")}</h2>
 
               <span className="sg-count">
                 {events.length}
@@ -324,8 +318,7 @@ export default function GroupDetails({
               className="sg-primary-button"
               onClick={onCreateEvent}
             >
-              <Plus size={18} />
-              Create Event
+              <Plus size={18} />{t("ui.create_event")}
             </button>
 
           </div>
@@ -342,8 +335,7 @@ export default function GroupDetails({
                 }
                 onClick={() => setEventView("list")}
               >
-                <List size={17} />
-                List View
+                <List size={17} />{t("ui.list_view")}
               </button>
 
               <button
@@ -352,8 +344,7 @@ export default function GroupDetails({
                 }
                 onClick={() => setEventView("calendar")}
               >
-                <Calendar size={17} />
-                Calendar
+                <Calendar size={17} />{t("ui.calendar")}
               </button>
 
             </div>
@@ -379,19 +370,16 @@ export default function GroupDetails({
                 <CalendarDays size={38} />
               </div>
 
-              <h3>Nothing planned yet</h3>
+              <h3>{t("ui.nothing_planned_yet")}</h3>
 
-              <p>
-                Create your first event and bring
-                everyone together.
+              <p>{t("ui.create_your_first_event_and_bring_everyone_together")}
               </p>
 
               <button
                 className="sg-primary-button"
                 onClick={onCreateEvent}
               >
-                <Plus size={18} />
-                Create First Event
+                <Plus size={18} />{t("ui.create_first_event")}
               </button>
 
             </div>
@@ -432,17 +420,17 @@ export default function GroupDetails({
             className="sg-calendar-modal"
             role="dialog"
             aria-modal="true"
-            aria-label="Event details"
+            aria-label={t("ui.event_details")}
             onClick={e => e.stopPropagation()}
           >
 
             <div className="sg-calendar-modal-header">
 
-              <h2>Event Details</h2>
+              <h2>{t("ui.event_details_")}</h2>
 
               <button
                 className="sg-icon-button"
-                aria-label="Close event details"
+                aria-label={t("ui.close_event_details")}
                 onClick={() => setSelectedEventId(null)}
               >
                 ×

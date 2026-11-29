@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, useEffect, useRef } from "react";
 import { Mail, Check, X, Inbox, LoaderCircle } from "lucide-react";
 
@@ -7,6 +8,7 @@ export default function ReceivedInvitations({
   currentUserId,
   onInvitationResponded,
 }) {
+  const { t, i18n } = useTranslation();
   const [invitations, setInvitations] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
   const [respondingId, setRespondingId] = useState(null);
@@ -50,7 +52,7 @@ export default function ReceivedInvitations({
 
           return {
             ...invitation,
-            groupName: groupName || "Group invitation",
+            groupName: groupName || t("ui.group_invitation"),
           };
         }),
       );
@@ -122,7 +124,7 @@ export default function ReceivedInvitations({
         className={`su-invitation-trigger ${isOpen ? "active" : ""}`}
         aria-label={`Invitations: ${invitations.length} pending`}
         aria-expanded={isOpen}
-        title="Invitations"
+        title={t("ui.invitations")}
         onClick={() => {
           if (!isOpen) loadInvitations();
           setIsOpen(!isOpen);
@@ -141,13 +143,13 @@ export default function ReceivedInvitations({
         <section className="su-invitation-dropdown">
           <div className="su-invitation-dropdown-header">
             <div>
-              <h2>Invitations</h2>
-              <p>{invitations.length} pending invitations</p>
+              <h2>{t("ui.invitations")}</h2>
+              <p>{invitations.length}{t("ui.pending_invitations")}</p>
             </div>
 
             <button
               type="button"
-              aria-label="Close invitations"
+              aria-label={t("ui.close_invitations")}
               onClick={() => setIsOpen(false)}
             >
               <X size={20} />
@@ -163,13 +165,13 @@ export default function ReceivedInvitations({
           {isLoading ? (
             <div className="su-invitation-dropdown-empty">
               <LoaderCircle size={28} className="su-groups-spinner" />
-              <p>Loading invitations...</p>
+              <p>{t("ui.loading_invitations")}</p>
             </div>
           ) : invitations.length === 0 && !errorMessage ? (
             <div className="su-invitation-dropdown-empty">
               <Inbox size={38} />
-              <h3>You're all caught up</h3>
-              <p>No pending invitations.</p>
+              <h3>{t("ui.you_re_all_caught_up")}</h3>
+              <p>{t("ui.no_pending_invitations")}</p>
             </div>
           ) : (
             invitations.map((invitation) => (
@@ -182,8 +184,7 @@ export default function ReceivedInvitations({
 
                   <div className="su-invitation-info">
                     <h3>{invitation.groupName}</h3>
-                    <p>
-                      Invited by {invitation.sender?.username || "a member"}
+                    <p>{t("ui.invited_by")} {invitation.sender?.username || "a member"}
                     </p>
                   </div>
                 </div>
@@ -197,8 +198,7 @@ export default function ReceivedInvitations({
                       respondToInvitation(invitation.id, "accepted")
                     }
                   >
-                    <Check size={16} />
-                    Accept
+                    <Check size={16} />{t("ui.accept")}
                   </button>
 
                   <button
@@ -209,8 +209,7 @@ export default function ReceivedInvitations({
                       respondToInvitation(invitation.id, "declined")
                     }
                   >
-                    <X size={16} />
-                    Decline
+                    <X size={16} />{t("ui.decline")}
                   </button>
                 </div>
               </div>
